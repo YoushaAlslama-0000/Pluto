@@ -1,0 +1,15 @@
+# Flutter/Dart
+.build/
+.dart_tool/
+.packages
+.pub/
+pubspec.lock
+
+# Android
+/android/app/google-services.json
+
+# iOS
+/ios/Runner/GoogleService-Info.plist
+
+# Keys or sensitive files
+assets/json/*.json
