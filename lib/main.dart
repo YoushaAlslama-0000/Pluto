@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:get/get.dart';
 import 'package:pluto_app/data/models/main_game_model.dart';
@@ -12,9 +13,14 @@ import 'package:pluto_app/ui/shared/colors.dart';
 late SharedPreferences prefs;
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized(); // خاصة ب تخزين ذاكرة
+  WidgetsFlutterBinding.ensureInitialized();
+
+  //! إخفاء شريط الحالة وشريط التنقل لعرض التطبيق بوضع ملء الشاشة
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+
   await Hive.initFlutter();
   prefs = await SharedPreferences.getInstance();
+
   Get.lazyPut(() => FavoritesController());
   Get.lazyPut(() => SharedPrefrenceRepository());
 
@@ -24,8 +30,7 @@ Future<void> main() async {
 
   await Hive.openBox<MainGameModel>('favorites');
 
-  await Hive.openBox<MainGameModel>('favorites');
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatefulWidget {
